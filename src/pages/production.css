@@ -1,0 +1,151 @@
+.production {
+  position: absolute;
+  left: 240px;
+  right: 0;
+  top: 0;
+  bottom: 0;
+
+  padding: 30px;
+  background-color: #f4f6f8;
+  overflow: hidden;
+}
+
+/* ================= HEADER ================= */
+
+.production-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.left-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.date-picker,
+.control-dropdown {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #999;
+  font-size: 14px;
+  background: white;
+  transition: 0.2s ease;
+}
+
+.date-picker:focus,
+.control-dropdown:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+.control-dropdown:hover {
+  background-color: #eef3f9;
+}
+
+.export-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.export-btn:hover {
+  background: #e9eef5;
+}
+
+/* ================= TABLE CONTAINER ================= */
+
+.table-container {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  overflow: auto;
+  height: calc(100% - 70px);
+}
+
+/* Smooth Scrollbar */
+.table-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 6px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* ================= TABLE ================= */
+
+.production-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 1100px;
+}
+
+/* Sticky Header */
+.production-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #dcdcdc;
+}
+
+/* Header Cells */
+.production-table th {
+  border: 1px solid #444;
+  padding: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Body Cells */
+.production-table td {
+  border: 1px solid #444;
+  padding: 12px;
+  text-align: center;
+}
+
+/* Hover Effect */
+.production-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.production-table tbody tr:hover {
+  background-color: #eaf2fb;
+  cursor: pointer;
+}
+
+/* First column left aligned */
+.production-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+
+/* ================= PERFORMANCE STYLING ================= */
+
+/* Under Target Highlight */
+.under-target td {
+  color: #c62828;
+  font-weight: 500;
+}
+
+/* Totals Row */
+.total-row {
+  font-weight: 600;
+  background-color: #f3f3f3;
+}
+
+.total-row td {
+  border-top: 2px solid #000;
+}

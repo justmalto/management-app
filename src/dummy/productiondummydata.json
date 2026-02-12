@@ -1,0 +1,167 @@
+[
+  {
+    "process": "Assembly Line 1",
+    "plan": 150,
+    "actual": 142,
+    "shiftA_plan": 50,
+    "shiftA_actual": 47,
+    "shiftB_plan": 50,
+    "shiftB_actual": 48,
+    "shiftC_plan": 50,
+    "shiftC_actual": 47
+  },
+  {
+    "process": "Assembly Line 2",
+    "plan": 130,
+    "actual": 121,
+    "shiftA_plan": 45,
+    "shiftA_actual": 42,
+    "shiftB_plan": 45,
+    "shiftB_actual": 40,
+    "shiftC_plan": 40,
+    "shiftC_actual": 39
+  },
+  {
+    "process": "Welding",
+    "plan": 110,
+    "actual": 104,
+    "shiftA_plan": 35,
+    "shiftA_actual": 34,
+    "shiftB_plan": 40,
+    "shiftB_actual": 38,
+    "shiftC_plan": 35,
+    "shiftC_actual": 32
+  },
+  {
+    "process": "Painting",
+    "plan": 95,
+    "actual": 88,
+    "shiftA_plan": 30,
+    "shiftA_actual": 27,
+    "shiftB_plan": 35,
+    "shiftB_actual": 33,
+    "shiftC_plan": 30,
+    "shiftC_actual": 28
+  },
+  {
+    "process": "Testing",
+    "plan": 120,
+    "actual": 111,
+    "shiftA_plan": 40,
+    "shiftA_actual": 37,
+    "shiftB_plan": 40,
+    "shiftB_actual": 38,
+    "shiftC_plan": 40,
+    "shiftC_actual": 36
+  },
+  {
+    "process": "Quality Check",
+    "plan": 90,
+    "actual": 84,
+    "shiftA_plan": 30,
+    "shiftA_actual": 28,
+    "shiftB_plan": 30,
+    "shiftB_actual": 29,
+    "shiftC_plan": 30,
+    "shiftC_actual": 27
+  },
+  {
+    "process": "Packing",
+    "plan": 85,
+    "actual": 79,
+    "shiftA_plan": 28,
+    "shiftA_actual": 26,
+    "shiftB_plan": 30,
+    "shiftB_actual": 28,
+    "shiftC_plan": 27,
+    "shiftC_actual": 25
+  },
+  {
+    "process": "Dispatch",
+    "plan": 70,
+    "actual": 65,
+    "shiftA_plan": 25,
+    "shiftA_actual": 23,
+    "shiftB_plan": 25,
+    "shiftB_actual": 22,
+    "shiftC_plan": 20,
+    "shiftC_actual": 20
+  },
+  {
+    "process": "Maintenance",
+    "plan": 60,
+    "actual": 58,
+    "shiftA_plan": 20,
+    "shiftA_actual": 19,
+    "shiftB_plan": 20,
+    "shiftB_actual": 20,
+    "shiftC_plan": 20,
+    "shiftC_actual": 19
+  },
+  {
+    "process": "Inventory Check",
+    "plan": 75,
+    "actual": 69,
+    "shiftA_plan": 25,
+    "shiftA_actual": 22,
+    "shiftB_plan": 25,
+    "shiftB_actual": 24,
+    "shiftC_plan": 25,
+    "shiftC_actual": 23
+  },
+  {
+    "process": "Sub Assembly A",
+    "plan": 140,
+    "actual": 132,
+    "shiftA_plan": 50,
+    "shiftA_actual": 47,
+    "shiftB_plan": 45,
+    "shiftB_actual": 44,
+    "shiftC_plan": 45,
+    "shiftC_actual": 41
+  },
+  {
+    "process": "Sub Assembly B",
+    "plan": 125,
+    "actual": 118,
+    "shiftA_plan": 40,
+    "shiftA_actual": 37,
+    "shiftB_plan": 45,
+    "shiftB_actual": 43,
+    "shiftC_plan": 40,
+    "shiftC_actual": 38
+  },
+  {
+    "process": "Final Inspection",
+    "plan": 100,
+    "actual": 94,
+    "shiftA_plan": 35,
+    "shiftA_actual": 33,
+    "shiftB_plan": 35,
+    "shiftB_actual": 32,
+    "shiftC_plan": 30,
+    "shiftC_actual": 29
+  },
+  {
+    "process": "Calibration",
+    "plan": 55,
+    "actual": 52,
+    "shiftA_plan": 18,
+    "shiftA_actual": 17,
+    "shiftB_plan": 18,
+    "shiftB_actual": 17,
+    "shiftC_plan": 19,
+    "shiftC_actual": 18
+  },
+  {
+    "process": "Logistics",
+    "plan": 65,
+    "actual": 61,
+    "shiftA_plan": 22,
+    "shiftA_actual": 21,
+    "shiftB_plan": 22,
+    "shiftB_actual": 20,
+    "shiftC_plan": 21,
+    "shiftC_actual": 20
+  }
+]
