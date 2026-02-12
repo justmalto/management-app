@@ -13,35 +13,34 @@ const Dashboard = () => {
 
   const cards = [
     { title: "Plan vs Actual", type: "plan" },
-    { title: "DDS FR %", type: "dds" },
+    { title: "DDS FR %", type: "ddr" },
     { title: "Achievement %", type: "donutSingle", value: 67 },
     { title: "Shift Attendance Summary", type: "donutMulti" },
     { title: "Safety Score %", type: "donutSingle", value: 63 }
   ];
 
-  const renderContent = (card, isModal = false) => {
+  const renderContent = (card) => {
 
     if (card.type === "plan") {
       return (
         <div className="mini-bar-chart">
           {[65, 72, 68, 74, 70, 66].map((val, i) => (
-            <div key={i} className="bar" style={{ height: `${val}%` }}></div>
+            <div key={i} className="bar" style={{ height: `${val}%` }} />
           ))}
         </div>
       );
     }
 
-    if (card.type === "dds") {
+    if (card.type === "ddr") {
       return (
         <div className="mini-bar-chart">
-          {[52, 58, 63, 60, 55, 62].map((val, i) => (
-            <div key={i} className="bar light" style={{ height: `${val}%` }}></div>
+          {[71, 42, 68, 44, 60, 68].map((val, i) => (
+            <div key={i} className="bar" style={{ height: `${val}%` }} />
           ))}
         </div>
       );
     }
 
-    /* SINGLE DONUT (Achievement / Safety) */
     if (card.type === "donutSingle") {
       return (
         <div className="single-donut">
@@ -57,7 +56,6 @@ const Dashboard = () => {
       );
     }
 
-    /* MULTI DONUT */
     if (card.type === "donutMulti") {
       return (
         <div className="donut-container">
@@ -69,9 +67,9 @@ const Dashboard = () => {
               <div key={i} className="donut-card">
                 <div className="multi-ring">
 
-                  <div className="ring ring-outer" style={{ "--value": row.A }}></div>
-                  <div className="ring ring-middle" style={{ "--value": row.B }}></div>
-                  <div className="ring ring-inner" style={{ "--value": row.C }}></div>
+                  <div className="ring ring-outer" style={{ "--value": row.A }} />
+                  <div className="ring ring-middle" style={{ "--value": row.B }} />
+                  <div className="ring ring-inner" style={{ "--value": row.C }} />
 
                   <div className="donut-center">
                     <strong>{overall}%</strong>
@@ -111,40 +109,45 @@ const Dashboard = () => {
       </div>
 
       {selected && (
-        <div className="modal-overlay">
-          <div className={`modal-large ${selected.type === "donutMulti" ? "large-attendance" : ""}`}>
+  <div
+    className="modal-overlay"
+    onClick={() => setSelected(null)}   // close on outside click
+  >
+    <div
+      className={`modal-large ${selected.type}`}
+      onClick={(e) => e.stopPropagation()}  // prevent inside click closing
+    >
+      <button
+        className="modal-close"
+        onClick={() => setSelected(null)}
+      >
+        ×
+      </button>
 
-            <button className="modal-close" onClick={() => setSelected(null)}>
-              ×
-            </button>
+      <h2>{selected.title}</h2>
 
-            <h2>{selected.title}</h2>
+      <div className="modal-body">
+        {renderContent(selected)}
+      </div>
 
-            {renderContent(selected, true)}
+      {selected.type === "donutMulti" && (
+        <div className="attendance-info">
+          <h4>Shift Breakdown Explanation</h4>
 
-            {/* Extra Explanation for Shift Attendance */}
-            {selected.type === "donutMulti" && (
-              <div className="attendance-info">
-
-                <h4>Shift Breakdown Explanation</h4>
-
-                {attendanceData.map((row, i) => (
-                  <div key={i} className="attendance-row">
-                    <strong>{row.dept}</strong>
-                    <p>
-                      Shift A: {row.A}% &nbsp; | &nbsp;
-                      Shift B: {row.B}% &nbsp; | &nbsp;
-                      Shift C: {row.C}%
-                    </p>
-                  </div>
-                ))}
-
-              </div>
-            )}
-
-          </div>
+          {attendanceData.map((row, i) => (
+            <div key={i} className="attendance-row">
+              <strong>{row.dept}</strong>
+              <p>
+                Shift A: {row.A}% | Shift B: {row.B}% | Shift C: {row.C}%
+              </p>
+            </div>
+          ))}
         </div>
       )}
+    </div>
+  </div>
+)}
+
 
     </div>
   );
