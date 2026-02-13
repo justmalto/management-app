@@ -3,217 +3,64 @@ import "./ActionTracker.css";
 
 const ActionTracker = () => {
 
+  /* =========================
+     PLACEHOLDER DATA
+  ========================== */
+
   const originalData = [
-  {
-    risk: "H",
-    defect: "SW Scratch & Dent",
-    fr: 1.28,
-    category: "Upstream & ANO",
-    rca: "AML Color measurement creates scratch.",
-    action: "Protection tape introduced.",
-    dri: "Kalaivani",
-    cp: "Closed"
-  },
-  {
-    risk: "M",
-    defect: "CGRT Chipping",
-    fr: 1.14,
-    category: "Upstream & ANO",
-    rca: "Major defects in ALT processing.",
-    action: "Temporary action aligned.",
-    dri: "Subbu",
-    cp: "Closed"
-  },
-  {
-    risk: "L",
-    defect: "SW Shiny Mark",
-    fr: 0.43,
-    category: "ANO",
-    rca: "Machine contact adjusted.",
-    action: "Pressure optimized.",
-    dri: "Ajay",
-    cp: "Closed"
-  },
-  {
-    risk: "H",
-    defect: "Paint Bubble Formation",
-    fr: 1.56,
-    category: "Painting",
-    rca: "Moisture trapped during curing.",
-    action: "Oven temperature recalibrated.",
-    dri: "Ramesh",
-    cp: "Open"
-  },
-  {
-    risk: "M",
-    defect: "Weld Porosity",
-    fr: 0.98,
-    category: "Welding",
-    rca: "Improper shielding gas flow.",
-    action: "Gas flow sensor replaced.",
-    dri: "Vignesh",
-    cp: "In Progress"
-  },
-  {
-    risk: "L",
-    defect: "Minor Packing Tear",
-    fr: 0.32,
-    category: "Packing",
-    rca: "Manual handling damage.",
-    action: "Reinforced packaging corners.",
-    dri: "Meena",
-    cp: "Closed"
-  },
-  {
-    risk: "H",
-    defect: "Calibration Drift",
-    fr: 1.42,
-    category: "Testing",
-    rca: "Sensor misalignment.",
-    action: "Calibration SOP revised.",
-    dri: "Harish",
-    cp: "Open"
-  },
-  {
-    risk: "M",
-    defect: "Surface Discoloration",
-    fr: 0.76,
-    category: "Heat Treatment",
-    rca: "Overheating during process.",
-    action: "Temperature limits enforced.",
-    dri: "Pradeep",
-    cp: "Closed"
-  },
-  {
-    risk: "L",
-    defect: "Label Misalignment",
-    fr: 0.28,
-    category: "Dispatch",
-    rca: "Printer alignment issue.",
-    action: "Printer head recalibrated.",
-    dri: "Sathya",
-    cp: "Closed"
-  },
-  {
-    risk: "H",
-    defect: "Crack Near Joint",
-    fr: 1.67,
-    category: "Assembly",
-    rca: "Improper torque setting.",
-    action: "Torque wrench standardized.",
-    dri: "Arun",
-    cp: "In Progress"
-  },
-  {
-    risk: "M",
-    defect: "Tool Wear Mark",
-    fr: 0.88,
-    category: "Machining",
-    rca: "Worn-out cutting tool.",
-    action: "Tool life monitoring added.",
-    dri: "Karthik",
-    cp: "Closed"
-  },
-  {
-    risk: "L",
-    defect: "Dust Contamination",
-    fr: 0.21,
-    category: "Quality",
-    rca: "Improper cleaning before inspection.",
-    action: "Air blower installed.",
-    dri: "Raji",
-    cp: "Closed"
-  },
-  {
-    risk: "H",
-    defect: "Component Mismatch",
-    fr: 1.34,
-    category: "Sub Assembly",
-    rca: "Incorrect bin labeling.",
-    action: "Color-coded bins implemented.",
-    dri: "Dinesh",
-    cp: "Open"
-  },
-  {
-    risk: "M",
-    defect: "Improper Adhesion",
-    fr: 0.95,
-    category: "Painting",
-    rca: "Surface cleaning insufficient.",
-    action: "Pre-treatment process updated.",
-    dri: "Senthil",
-    cp: "In Progress"
-  },
-  {
-    risk: "L",
-    defect: "Minor Burr Formation",
-    fr: 0.37,
-    category: "Fabrication",
-    rca: "Blade sharpness reduced.",
-    action: "Blade replacement frequency increased.",
-    dri: "Naveen",
-    cp: "Closed"
-  },
-  {
-    risk: "H",
-    defect: "Electrical Short Issue",
-    fr: 1.71,
-    category: "Testing",
-    rca: "Loose wiring in harness.",
-    action: "Harness inspection checklist added.",
-    dri: "Rahul",
-    cp: "Open"
-  },
-  {
-    risk: "M",
-    defect: "Alignment Offset",
-    fr: 0.84,
-    category: "Assembly",
-    rca: "Fixture positioning variation.",
-    action: "Fixture locking system modified.",
-    dri: "Mani",
-    cp: "Closed"
-  },
-  {
-    risk: "L",
-    defect: "Surface Smudge",
-    fr: 0.26,
-    category: "Final Inspection",
-    rca: "Operator handling issue.",
-    action: "Glove usage mandated.",
-    dri: "Priya",
-    cp: "Closed"
-  },
-  {
-    risk: "M",
-    defect: "Incorrect Label Print",
-    fr: 0.91,
-    category: "Dispatch",
-    rca: "Software configuration error.",
-    action: "Software patch applied.",
-    dri: "Suresh",
-    cp: "In Progress"
-  },
-  {
-    risk: "H",
-    defect: "Seal Leakage",
-    fr: 1.62,
-    category: "Packing",
-    rca: "Seal temperature variation.",
-    action: "Sealing temperature automated.",
-    dri: "Gopi",
-    cp: "Open"
-  }
-];
+    {
+      risk: "H",
+      defect: "defect_1",
+      fr: "x",
+      category: "Category_A",
+      rca: "Placeholder root cause description.",
+      action: "Placeholder corrective action.",
+      dri: "Person_A",
+      cp: "Open"
+    },
+    {
+      risk: "M",
+      defect: "defect_2",
+      fr: "xx",
+      category: "Category_B",
+      rca: "Placeholder root cause description.",
+      action: "Placeholder corrective action.",
+      dri: "Person_B",
+      cp: "Closed"
+    },
+    {
+      risk: "L",
+      defect: "defect_3",
+      fr: "x",
+      category: "Category_C",
+      rca: "Placeholder root cause description.",
+      action: "Placeholder corrective action.",
+      dri: "Person_C",
+      cp: "In Progress"
+    },
 
-  const [data, setData] = useState(originalData);
+    /* FILLER ROWS */
+
+    ...Array.from({ length: 17 }, (_, i) => ({
+      risk: ["H", "M", "L"][i % 3],
+      defect: `defect_${i + 4}`,
+      fr: i % 2 === 0 ? "x" : "xx",
+      category: `Category_${String.fromCharCode(68 + (i % 5))}`,
+      rca: "Placeholder root cause description.",
+      action: "Placeholder corrective action.",
+      dri: `Person_${i + 4}`,
+      cp: ["Open", "Closed", "In Progress"][i % 3]
+    }))
+  ];
+
   const [selectedRow, setSelectedRow] = useState(null);
-
   const [search, setSearch] = useState("");
   const [filterRisk, setFilterRisk] = useState("ALL");
   const [sortBy, setSortBy] = useState("");
 
-  /* FILTER + SEARCH + SORT */
+  /* =========================
+     FILTER + SEARCH + SORT
+  ========================== */
 
   const processedData = useMemo(() => {
 
@@ -231,13 +78,13 @@ const ActionTracker = () => {
       result = result.filter(row => row.risk === filterRisk);
     }
 
-    // SORT
-    if (sortBy === "fr") {
-      result.sort((a, b) => b.fr - a.fr);
-    }
-
+    // SORT (string-safe sorting since FR is placeholder)
     if (sortBy === "defect") {
       result.sort((a, b) => a.defect.localeCompare(b.defect));
+    }
+
+    if (sortBy === "fr") {
+      result.sort((a, b) => b.fr.localeCompare(a.fr));
     }
 
     return result;
@@ -245,12 +92,13 @@ const ActionTracker = () => {
   }, [search, filterRisk, sortBy]);
 
 
-  /* EXPORT CSV */
+  /* =========================
+     EXPORT CSV
+  ========================== */
 
   const exportCSV = () => {
 
     const header = Object.keys(originalData[0]).join(",");
-
     const rows = processedData
       .map(obj => Object.values(obj).join(","))
       .join("\n");
@@ -258,31 +106,25 @@ const ActionTracker = () => {
     const csv = header + "\n" + rows;
 
     const blob = new Blob([csv], { type: "text/csv" });
-
     const url = URL.createObjectURL(blob);
 
     const a = document.createElement("a");
-
     a.href = url;
-    a.download = "action_tracker.csv";
-
+    a.download = "action_tracker_placeholder.csv";
     a.click();
 
   };
 
 
   const getRiskClass = (risk) => {
-
     if (risk === "H") return "risk-high";
     if (risk === "M") return "risk-med";
     return "risk-low";
-
   };
 
 
   return (
     <div className="action-tracker">
-
 
       {/* HEADER CONTROLS */}
 
@@ -290,10 +132,7 @@ const ActionTracker = () => {
 
         <div className="left-controls">
 
-          <input
-            type="date"
-            className="control"
-          />
+          <input type="date" className="control" />
 
           <select
             className="control"
@@ -322,7 +161,6 @@ const ActionTracker = () => {
           />
 
         </div>
-
 
         <button
           className="export-btn"
@@ -353,12 +191,12 @@ const ActionTracker = () => {
             </tr>
           </thead>
 
-
           <tbody>
 
             {processedData.map((row, index) => (
 
-              <tr key={index}
+              <tr
+                key={index}
                 onClick={() => setSelectedRow(row)}
               >
 

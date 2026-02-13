@@ -3,70 +3,78 @@ import "./DDS.css";
 
 const DDS = () => {
 
-  const totalInspectionQty = 1923;
+  const totalInspectionQty = "xxxx";
 
   /* =========================
-     DATA STRUCTURE (Excel Style)
+     DATE STATE
+  ========================== */
+
+  const [selectedDate, setSelectedDate] = useState(
+    new Date().toISOString().split("T")[0]
+  );
+
+  /* =========================
+     PLACEHOLDER DATA STRUCTURE
   ========================== */
 
   const sections = [
     {
-      title: "BAND (1%)",
+      title: "SECTION_A (x%)",
       tables: [
         {
-          name: "IPQC-24",
+          name: "Table_A1",
           data: [
-            { defect: "CG RT Chipping", qty: 2, fr: "0.10%", stage: "IPQC 24", location: "R1" },
-            { defect: "MCH Concave Mark", qty: 2, fr: "0.10%", stage: "IPQC 24", location: "R2" },
-            { defect: "Sidewall Dent", qty: 1, fr: "0.05%", stage: "IPQC 24", location: "R3" },
+            { defect: "defect_1", qty: 5, fr: "x %", stage: "Stage_A", location: "Loc_1" },
+            { defect: "defect_2", qty: 3, fr: "y %", stage: "Stage_A", location: "Loc_2" },
+            { defect: "defect_3", qty: 2, fr: "z %", stage: "Stage_A", location: "Loc_3" },
           ]
         },
         {
-          name: "IPQC-27",
+          name: "Table_A2",
           data: [
-            { defect: "MCH Scratch", qty: 5, fr: "0.29%", stage: "IPQC 27", location: "R1" },
-            { defect: "Sidewall Dent", qty: 3, fr: "0.17%", stage: "IPQC 27", location: "R2" },
-            { defect: "CG RT Chipping", qty: 1, fr: "0.06%", stage: "IPQC 27", location: "R3" },
+            { defect: "defect_4", qty: 4, fr: "x %", stage: "Stage_B", location: "Loc_1" },
+            { defect: "defect_5", qty: 6, fr: "y %", stage: "Stage_B", location: "Loc_2" },
+            { defect: "defect_6", qty: 1, fr: "z %", stage: "Stage_B", location: "Loc_3" },
           ]
         }
       ]
     },
     {
-      title: "ANO (2%)",
+      title: "SECTION_B (x%)",
       tables: [
         {
-          name: "Ano QC",
+          name: "Table_B1",
           data: [
-            { defect: "Sidewall Shiny Mark", qty: 10, fr: "1.0%", stage: "Ano QC", location: "R1,R2" },
-            { defect: "CG RT Chipping", qty: 6, fr: "0.6%", stage: "Ano QC", location: "R2" },
-            { defect: "Sidewall Dent", qty: 2, fr: "0.2%", stage: "Ano QC", location: "R3" },
+            { defect: "defect_7", qty: 8, fr: "x %", stage: "Stage_C", location: "Loc_1" },
+            { defect: "defect_8", qty: 5, fr: "y %", stage: "Stage_C", location: "Loc_2" },
+            { defect: "defect_9", qty: 2, fr: "z %", stage: "Stage_C", location: "Loc_3" },
           ]
         },
         {
-          name: "VI QC",
+          name: "Table_B2",
           data: [
-            { defect: "Sidewall Shiny Mark", qty: 8, fr: "0.77%", stage: "VI QC", location: "R1" },
-            { defect: "Sidewall Dent", qty: 2, fr: "0.19%", stage: "VI QC", location: "R2" },
-            { defect: "CG RT Chipping", qty: 1, fr: "0.10%", stage: "VI QC", location: "R3" },
+            { defect: "defect_10", qty: 7, fr: "x %", stage: "Stage_D", location: "Loc_1" },
+            { defect: "defect_11", qty: 3, fr: "y %", stage: "Stage_D", location: "Loc_2" },
+            { defect: "defect_12", qty: 4, fr: "z %", stage: "Stage_D", location: "Loc_3" },
           ]
         }
       ]
     },
     {
-      title: "ASSEMBLY (2%)",
+      title: "SECTION_C (x%)",
       tables: [
         {
-          name: "ASSY QC",
+          name: "Table_C1",
           data: [
-            { defect: "BG RT Chipping", qty: 3, fr: "0.53%", stage: "ASSY QC", location: "Line 1" },
-            { defect: "CG RT Chipping", qty: 1, fr: "0.18%", stage: "ASSY QC", location: "Line 2" },
+            { defect: "defect_13", qty: 2, fr: "x %", stage: "Stage_E", location: "Line_1" },
+            { defect: "defect_14", qty: 3, fr: "y %", stage: "Stage_E", location: "Line_2" },
           ]
         },
         {
-          name: "OQC",
+          name: "Table_C2",
           data: [
-            { defect: "CG RT Chipping", qty: 3, fr: "0.67%", stage: "OQC", location: "Line 1" },
-            { defect: "EDS Scratch", qty: 1, fr: "0.22%", stage: "OQC", location: "Line 2" },
+            { defect: "defect_15", qty: 1, fr: "x %", stage: "Stage_F", location: "Line_1" },
+            { defect: "defect_16", qty: 4, fr: "y %", stage: "Stage_F", location: "Line_2" },
           ]
         }
       ]
@@ -74,7 +82,7 @@ const DDS = () => {
   ];
 
   /* =========================
-     FLATTEN ALL DATA FOR MODAL NAVIGATION
+     FLATTEN DATA FOR MODAL NAVIGATION
   ========================== */
 
   const allData = sections.flatMap(section =>
@@ -115,7 +123,7 @@ const DDS = () => {
   };
 
   /* =========================
-     RENDER TABLE
+     TABLE RENDER
   ========================== */
 
   const renderTable = (table) => (
@@ -153,7 +161,18 @@ const DDS = () => {
       <div className="dds-container">
 
         <div className="page-title">
-          MONZA | P1-Black(3R) | DDS Yield Summary (31-Jan)
+          DDS Summary
+        </div>
+
+        {/* DATE PICKER ADDED */}
+        <div className="dds-date-bar">
+          <label className="dds-date-label">Date:</label>
+          <input
+            type="date"
+            className="dds-date-input"
+            value={selectedDate}
+            onChange={(e) => setSelectedDate(e.target.value)}
+          />
         </div>
 
         <div className="dds-total">
@@ -177,7 +196,7 @@ const DDS = () => {
       </div>
 
       {/* =========================
-         MODAL (UNCHANGED BEHAVIOR)
+         MODAL
       ========================== */}
 
       {selectedRow && (
@@ -193,7 +212,7 @@ const DDS = () => {
 
             <div className="modal-image">
               <div className="image-placeholder">
-                Image Preview
+                Image Placeholder
               </div>
             </div>
 
@@ -208,7 +227,7 @@ const DDS = () => {
 
               <p><strong>RCA:</strong></p>
               <p className="rca-text">
-                Root cause analysis details shown here.
+                Placeholder root cause analysis description.
               </p>
             </div>
 

@@ -1,51 +1,19 @@
 import React, { useState, useMemo } from "react";
 import "./production.css";
 
-/* Generate Realistic Dummy Data */
+/* Placeholder Data Generator */
 const generateData = () => {
-  const processes = [
-    "Assembly Line 1",
-    "Assembly Line 2",
-    "Welding",
-    "Painting",
-    "Testing",
-    "Quality Check",
-    "Packing",
-    "Dispatch",
-    "Maintenance",
-    "Inventory",
-    "Sub Assembly A",
-    "Sub Assembly B",
-    "Final Inspection",
-    "Calibration",
-    "Logistics",
-    "Machining",
-    "Fabrication",
-    "Heat Treatment",
-    "Tool Room",
-    "Stores"
-  ];
-
-  return processes.map((process) => {
-    const plan = Math.floor(Math.random() * 120) + 80;
-    const actual = plan - Math.floor(Math.random() * 20);
-
-    const shiftA_plan = Math.floor(plan / 3);
-    const shiftB_plan = Math.floor(plan / 3);
-    const shiftC_plan = plan - shiftA_plan - shiftB_plan;
-
-    return {
-      process,
-      plan,
-      actual,
-      shiftA_plan,
-      shiftA_actual: shiftA_plan - Math.floor(Math.random() * 8),
-      shiftB_plan,
-      shiftB_actual: shiftB_plan - Math.floor(Math.random() * 8),
-      shiftC_plan,
-      shiftC_actual: shiftC_plan - Math.floor(Math.random() * 8),
-    };
-  });
+  return Array.from({ length: 30 }, (_, i) => ({
+    process: `Process_${i + 1}`,
+    plan: "xxx",
+    actual: "xx",
+    shiftA_plan: "x",
+    shiftA_actual: "x",
+    shiftB_plan: "x",
+    shiftB_actual: "x",
+    shiftC_plan: "x",
+    shiftC_actual: "x",
+  }));
 };
 
 const Production = () => {
@@ -54,38 +22,23 @@ const Production = () => {
   const [sortBy, setSortBy] = useState("");
   const [filter, setFilter] = useState("all");
 
-  /* Filter + Sort Logic */
+  /* Filter Logic */
   const processedData = useMemo(() => {
     let result = [...originalData];
 
-    // Filter
     if (filter !== "all") {
       result = result.filter((row) => row.process === filter);
     }
 
-    // Sort
-    if (sortBy === "plan") result.sort((a, b) => b.plan - a.plan);
-    if (sortBy === "actual") result.sort((a, b) => b.actual - a.actual);
-    if (sortBy === "process") result.sort((a, b) => a.process.localeCompare(b.process));
-    if (sortBy === "efficiency") {
-      result.sort((a, b) => (b.actual / b.plan) - (a.actual / a.plan));
-    }
-
     return result;
-  }, [sortBy, filter, originalData]);
+  }, [filter, originalData]);
 
-  /* Totals Calculation */
-  const totals = useMemo(() => {
-    const totalPlan = processedData.reduce((sum, row) => sum + row.plan, 0);
-    const totalActual = processedData.reduce((sum, row) => sum + row.actual, 0);
-    return {
-      totalPlan,
-      totalActual,
-      efficiency: totalPlan
-        ? ((totalActual / totalPlan) * 100).toFixed(1)
-        : 0,
-    };
-  }, [processedData]);
+  /* Placeholder Totals */
+  const totals = {
+    totalPlan: "xxxx",
+    totalActual: "xxx",
+    efficiency: "xx",
+  };
 
   return (
     <div className="production">
@@ -96,7 +49,6 @@ const Production = () => {
 
           <input type="date" className="date-picker" />
 
-          {/* Sort Dropdown */}
           <select
             className="control-dropdown"
             value={sortBy}
@@ -104,12 +56,11 @@ const Production = () => {
           >
             <option value="">Sort By</option>
             <option value="process">Process Name</option>
-            <option value="plan">Plan (High → Low)</option>
-            <option value="actual">Actual (High → Low)</option>
+            <option value="plan">Plan</option>
+            <option value="actual">Actual</option>
             <option value="efficiency">Efficiency</option>
           </select>
 
-          {/* Filter Dropdown */}
           <select
             className="control-dropdown"
             value={filter}
@@ -159,27 +110,20 @@ const Production = () => {
           </thead>
 
           <tbody>
-            {processedData.map((row, index) => {
-              const efficiency = ((row.actual / row.plan) * 100).toFixed(1);
-
-              return (
-                <tr
-                  key={index}
-                  className={row.actual < row.plan ? "under-target" : ""}
-                >
-                  <td>{row.process}</td>
-                  <td>{row.plan}</td>
-                  <td>{row.actual}</td>
-                  <td>{efficiency}%</td>
-                  <td>{row.shiftA_plan}</td>
-                  <td>{row.shiftA_actual}</td>
-                  <td>{row.shiftB_plan}</td>
-                  <td>{row.shiftB_actual}</td>
-                  <td>{row.shiftC_plan}</td>
-                  <td>{row.shiftC_actual}</td>
-                </tr>
-              );
-            })}
+            {processedData.map((row, index) => (
+              <tr key={index}>
+                <td>{row.process}</td>
+                <td>{row.plan}</td>
+                <td>{row.actual}</td>
+                <td>xx%</td>
+                <td>{row.shiftA_plan}</td>
+                <td>{row.shiftA_actual}</td>
+                <td>{row.shiftB_plan}</td>
+                <td>{row.shiftB_actual}</td>
+                <td>{row.shiftC_plan}</td>
+                <td>{row.shiftC_actual}</td>
+              </tr>
+            ))}
 
             {/* Totals Row */}
             <tr className="total-row">
